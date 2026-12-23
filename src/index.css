@@ -2,12 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-/* "html body" pour passer devant les styles globaux injectés par Chakra */
-html body {
+body {
   @apply bg-neutral-950 font-sans text-neutral-300 antialiased;
   color-scheme: dark;
 }
 
 ::selection {
   @apply bg-accent text-neutral-950;
+}
+
+:focus-visible {
+  @apply rounded-sm outline outline-2 outline-offset-4 outline-accent;
+}
+
+/* Filtre par auteur : seules les cartes et le trait vert bougent */
+/* La page reste vivante et cliquable pendant l'animation */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Les cartes qui partent s'effacent avant que les autres prennent leur place */
+::view-transition-old(*):only-child {
+  animation-duration: 100ms;
+}
+
+::view-transition-old(filter-line),
+::view-transition-new(filter-line) {
+  height: 100%;
 }

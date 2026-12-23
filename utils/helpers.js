@@ -59,9 +59,24 @@ export const normalizeLang = (lang) => {
   return lang;
 };
 
-export function convertDate(dateStr) {
+// "2026-12-23T…" -> "déc. 2026"
+export const formatMonth = (dateStr, lang) => {
   if (!dateStr) return null;
-  const dateObj = new Date(dateStr);
-  const formattedDate = `${String(dateObj.getDate()).padStart(2, "0")}/${String(dateObj.getMonth() + 1).padStart(2, "0")}/${dateObj.getFullYear()}`;
-  return formattedDate;
-}
+  return new Date(dateStr).toLocaleDateString(lang, {
+    month: "short",
+    year: "numeric",
+  });
+};
+
+// Anime le passage d'un état à l'autre si le navigateur sait le faire
+export const withViewTransition = (update) => {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (!document.startViewTransition || reducedMotion) {
+    update();
+    return;
+  }
+  // Un clic pendant l'animation l'interrompt : ce n'est pas une erreur
+  document.startViewTransition(update).ready.catch(() => {});
+};
