@@ -12,7 +12,7 @@ function LangageSwitcher() {
   const activeLang = normalizeLang(i18n.resolvedLanguage ?? i18n.language);
 
   return (
-    <div className="flex items-center gap-1 font-mono text-xs uppercase">
+    <div className="flex items-center gap-1 text-sm">
       {LANGUAGES.map(({ code, label }) => {
         const active = activeLang === code;
         return (
@@ -22,11 +22,13 @@ function LangageSwitcher() {
             title={label}
             aria-pressed={active}
             onClick={() => changeLanguage(code)}
-            className={`rounded px-1.5 py-1 transition-colors ${
-              active ? "text-accent" : "text-neutral-400 hover:text-neutral-100"
+            className={`rounded px-2 py-1.5 transition-colors ${
+              active
+                ? "text-neutral-100 underline decoration-accent decoration-2 underline-offset-4"
+                : "text-neutral-400 hover:text-neutral-100"
             }`}
           >
-            {code}
+            {code.toUpperCase()}
           </button>
         );
       })}

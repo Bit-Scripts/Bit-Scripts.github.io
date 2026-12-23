@@ -23,6 +23,33 @@
 
 export const cardsData = [
   {
+    githubRepoName: "obsidian-ardoise",
+    project: "obsidianArdoise",
+    imageCover: "obsidian-ardoise.jpg",
+    title: "Ardoise",
+    author: "Eddy",
+    github: "https://github.com/generalentropy/obsidian-ardoise",
+    demo: "https://community.obsidian.md/themes/ardoise",
+    license: "MIT",
+    translations: [
+      {
+        lang: "en",
+        description:
+          "An Obsidian theme inspired by slate and chalk. Dark or light.",
+      },
+      {
+        lang: "fr",
+        description:
+          "Un thème Obsidian inspiré de l'ardoise et de la craie. Sombre ou clair.",
+      },
+      {
+        lang: "es",
+        description:
+          "Un tema de Obsidian inspirado en la pizarra y la tiza. Oscuro o claro.",
+      },
+    ],
+  },
+  {
     githubRepoName: "quillpad-backup-to-markdown",
     project: "quillpadBackupToMarkdown",
     imageCover: "quillpad-backup-to-markdown.jpg",
@@ -35,44 +62,44 @@ export const cardsData = [
       {
         lang: "en",
         description:
-          "Converts a Quillpad backup archive into one Markdown file per note, with notebooks kept as folders, ready for Obsidian, Logseq or Typora. Runs entirely in the browser.",
+          "Turns a Quillpad backup into Markdown files, right in the browser.",
       },
       {
         lang: "fr",
         description:
-          "Convertit une sauvegarde Quillpad en un fichier Markdown par note, en conservant les carnets sous forme de dossiers, prêts pour Obsidian, Logseq ou Typora. Tout se passe dans le navigateur.",
+          "Convertit une sauvegarde Quillpad en fichiers Markdown, directement dans le navigateur.",
       },
       {
         lang: "es",
         description:
-          "Convierte una copia de seguridad de Quillpad en un archivo Markdown por nota, conservando los cuadernos como carpetas, listos para Obsidian, Logseq o Typora. Todo ocurre en el navegador.",
+          "Convierte una copia de seguridad de Quillpad en archivos Markdown, directamente en el navegador.",
       },
     ],
   },
   {
-    githubRepoName: "entropy-next-blueprint",
-    project: "entropyNextBlueprint",
-    imageCover: "entropy-next-blueprint.jpg",
-    title: "Entropy Next Blueprint",
+    githubRepoName: "t-zero",
+    project: "tZero",
+    imageCover: "t-zero.jpg",
+    title: "t-zero",
     author: "Eddy",
-    github: "https://github.com/generalentropy/entropy-next-blueprint",
-    demo: "https://entropy-next-blueprint.netlify.app",
+    github: "https://github.com/generalentropy/t-zero",
+    demo: "https://t-zero-starter.netlify.app",
     license: "MIT",
     translations: [
       {
         lang: "en",
         description:
-          "A Next.js 16 starter with TypeScript, Tailwind 4, shadcn/ui, Prisma, React Query and Zustand, with ESLint and Prettier already configured to start a project in minutes.",
+          "A Next.js 16 starter with TypeScript, Tailwind 4, shadcn/ui, Prisma 8, React Query and Zustand.",
       },
       {
         lang: "fr",
         description:
-          "Un starter Next.js 16 avec TypeScript, Tailwind 4, shadcn/ui, Prisma, React Query et Zustand, ESLint et Prettier déjà configurés pour démarrer un projet en quelques minutes.",
+          "Un starter Next.js 16 avec TypeScript, Tailwind 4, shadcn/ui, Prisma 8, React Query et Zustand.",
       },
       {
         lang: "es",
         description:
-          "Una plantilla de Next.js 16 con TypeScript, Tailwind 4, shadcn/ui, Prisma, React Query y Zustand, con ESLint y Prettier ya configurados para empezar un proyecto en minutos.",
+          "Una plantilla de Next.js 16 con TypeScript, Tailwind 4, shadcn/ui, Prisma 8, React Query y Zustand.",
       },
     ],
   },
@@ -428,7 +455,7 @@ export const cardsData = [
       },
       {
         lang: "fr",
-        description: "Porfolio des différents projets de Bit-Scripts",
+        description: "Portfolio des différents projets de Bit-Scripts",
       },
       {
         lang: "es",
