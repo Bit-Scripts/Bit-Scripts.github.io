@@ -11,7 +11,7 @@
  * @property {string} imageCover - Nom du fichier image avec extension.
  * @property {string} title - Nom du projet affiché sur la carte.
  * @property {string} author - Auteur du projet affiché sur la carte.
- * @property {string} github - lien vers le repo
+ * @property {string} github - lien vers le repo (sert aussi à récupérer langage, licence et date via l'API GitHub)
  * @property {string} demo - URL de démo du projet.
  * @property {Translation[]} translations - Description du projet dans toutes les langues souhaitées. Dans le cas où vous ne fournissez qu'une langue, ce doit être l'anglais.
  */
@@ -23,8 +23,399 @@
 
 export const cardsData = [
   {
+    githubRepoName: "quillpad-backup-to-markdown",
+    project: "quillpadBackupToMarkdown",
+    imageCover: "quillpad-backup-to-markdown.jpg",
+    title: "Quillpad Backup to Markdown",
+    author: "Eddy",
+    github: "https://github.com/generalentropy/quillpad-backup-to-markdown",
+    demo: "https://quillpad-backup-to-markdown.visualartisan.fr",
+    license: "AGPL-3.0",
+    translations: [
+      {
+        lang: "en",
+        description:
+          "Converts a Quillpad backup archive into one Markdown file per note, with notebooks kept as folders, ready for Obsidian, Logseq or Typora. Runs entirely in the browser.",
+      },
+      {
+        lang: "fr",
+        description:
+          "Convertit une sauvegarde Quillpad en un fichier Markdown par note, en conservant les carnets sous forme de dossiers, prêts pour Obsidian, Logseq ou Typora. Tout se passe dans le navigateur.",
+      },
+      {
+        lang: "es",
+        description:
+          "Convierte una copia de seguridad de Quillpad en un archivo Markdown por nota, conservando los cuadernos como carpetas, listos para Obsidian, Logseq o Typora. Todo ocurre en el navegador.",
+      },
+    ],
+  },
+  {
+    githubRepoName: "entropy-next-blueprint",
+    project: "entropyNextBlueprint",
+    imageCover: "entropy-next-blueprint.jpg",
+    title: "Entropy Next Blueprint",
+    author: "Eddy",
+    github: "https://github.com/generalentropy/entropy-next-blueprint",
+    demo: "https://entropy-next-blueprint.netlify.app",
+    license: "MIT",
+    translations: [
+      {
+        lang: "en",
+        description:
+          "A Next.js 16 starter with TypeScript, Tailwind 4, shadcn/ui, Prisma, React Query and Zustand, with ESLint and Prettier already configured to start a project in minutes.",
+      },
+      {
+        lang: "fr",
+        description:
+          "Un starter Next.js 16 avec TypeScript, Tailwind 4, shadcn/ui, Prisma, React Query et Zustand, ESLint et Prettier déjà configurés pour démarrer un projet en quelques minutes.",
+      },
+      {
+        lang: "es",
+        description:
+          "Una plantilla de Next.js 16 con TypeScript, Tailwind 4, shadcn/ui, Prisma, React Query y Zustand, con ESLint y Prettier ya configurados para empezar un proyecto en minutos.",
+      },
+    ],
+  },
+  {
+    githubRepoName: "catppuccin-vibes",
+    project: "catppuccinVibes",
+    imageCover: "catppuccin-vibes.jpg",
+    title: "Catppuccin Vibes",
+    author: "Eddy",
+    github: "https://github.com/generalentropy/catppuccin-vibes",
+    demo: "",
+    license: "MIT",
+    translations: [
+      {
+        lang: "en",
+        description:
+          "Icons and wallpapers inspired by the Catppuccin palette, in three sets: muted, vibrant and softy peachy.",
+      },
+      {
+        lang: "fr",
+        description:
+          "Icônes et fonds d'écran inspirés de la palette Catppuccin, en trois déclinaisons : muted, vibrant et softy peachy.",
+      },
+      {
+        lang: "es",
+        description:
+          "Iconos y fondos de pantalla inspirados en la paleta Catppuccin, en tres variantes: muted, vibrant y softy peachy.",
+      },
+    ],
+  },
+  {
+    "githubRepoName": "SocialHubDashboard",
+    "project": "socialHubDashboard",
+    "imageCover": "social-hub-dashboard.jpg",
+    "title": "Social Hub Dashboard",
+    "author": "Paul",
+    "github": "https://github.com/Paullux/SocialHubDashboard",
+    "demo": "https://social-hub.fr/",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "A Next.js dashboard to centralize and track your YouTube, TikTok and Instagram content — views, likes, comments and shares in one place."
+      },
+      {
+        "lang": "fr",
+        "description": "Un tableau de bord Next.js pour centraliser et suivre vos contenus YouTube, TikTok et Instagram — vues, likes, commentaires et partages au même endroit."
+      },
+      {
+        "lang": "es",
+        "description": "Un panel de control Next.js para centralizar y seguir tus contenidos de YouTube, TikTok e Instagram — vistas, likes, comentarios y compartidos en un solo lugar."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "MusicLocal-Discord-Presence",
+    "project": "musicLocalDiscordPresence",
+    "imageCover": "musiclocal-discord.png",
+    "title": "MusicLocal Discord Presence",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/MusicLocal-Discord-Presence",
+    "demo": "",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "Share the local music you're listening to on Windows and Linux in your Discord status, regardless of the media player or platform used."
+      },
+      {
+        "lang": "fr",
+        "description": "Partagez la musique locale écoutée depuis Windows et Linux dans votre statut Discord, indépendamment du lecteur ou de la plateforme utilisée."
+      },
+      {
+        "lang": "es",
+        "description": "Comparte la música local que estás escuchando en Windows y Linux en tu estado de Discord, independientemente del reproductor o plataforma utilizada."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "midi-to-singing",
+    "project": "midiToSinging",
+    "imageCover": "midi-to-singing.webp",
+    "title": "MIDI to Singing",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/midi-to-singing",
+    "demo": "https://bit-scripts.github.io/",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "Transform your MIDI files into singing voices using lyrics files (TXT format) and RVC v2 voice models."
+      },
+      {
+        "lang": "fr",
+        "description": "Transformez vos fichiers MIDI en chant grâce à des fichiers de paroles (format TXT) et des modèles vocaux RVC v2."
+      },
+      {
+        "lang": "es",
+        "description": "Transforma tus archivos MIDI en voces cantantes usando archivos de letras (formato TXT) y modelos de voz RVC v2."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "one-day-on-earth",
+    "project": "oneDayOnEarth",
+    "imageCover": "moon_in_night.png",
+    "title": "One Day On Earth",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/one-day-on-earth",
+    "demo": "https://bit-scripts.github.io/one-day-on-earth/",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "A web page that dynamically updates based on the current weather and time of day, creating an immersive atmospheric experience."
+      },
+      {
+        "lang": "fr",
+        "description": "Une page web qui se met à jour dynamiquement en fonction de la météo actuelle et de l'heure de la journée, créant une expérience atmosphérique immersive."
+      },
+      {
+        "lang": "es",
+        "description": "Una página web que se actualiza dinámicamente según el clima actual y la hora del día, creando una experiencia atmosférica inmersiva."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "3D-Earth",
+    "project": "threeDEarth",
+    "imageCover": "3D-Earth.GIF",
+    "title": "3D Earth",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/3D-Earth",
+    "demo": "https://bit-scripts.github.io/3D-Earth/",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "A web page built with Three.js displaying Earth in 3D space with realistic textures, atmosphere, moon and animations."
+      },
+      {
+        "lang": "fr",
+        "description": "Une page web réalisée avec Three.js affichant la Terre dans l'espace en 3D avec des textures réalistes, une atmosphère, la Lune et des animations."
+      },
+      {
+        "lang": "es",
+        "description": "Una página web realizada con Three.js que muestra la Tierra en el espacio en 3D con texturas realistas, atmósfera, luna y animaciones."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "myMatrix-Web",
+    "project": "myMatrixWeb",
+    "imageCover": "myMatrix.GIF",
+    "title": "myMatrix Web",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/myMatrix-Web",
+    "demo": "https://bit-scripts.github.io/myMatrix-Web/",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "Matrix-style visual effects for the web browser, creating a cascade of falling characters in a retro digital rain style."
+      },
+      {
+        "lang": "fr",
+        "description": "Effets visuels façon Matrix pour navigateur web, créant une cascade de caractères en chute libre dans un style pluie numérique rétro."
+      },
+      {
+        "lang": "es",
+        "description": "Efectos visuales al estilo Matrix para el navegador web, creando una cascada de caracteres en caída libre en un estilo lluvia digital retro."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "PDF-Equilibrist",
+    "project": "pdfEquilibrist",
+    "imageCover": "PDF-Equilibrist-logo.png",
+    "title": "PDF-Equilibrist",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/PDF-Equilibrist",
+    "demo": "https://pdf-equilibrist.org/",
+    "license": "GPL-3.0",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "An open source PDF editor built with Python, PyQt6 and PyMuPDF, allowing you to view, edit, annotate, convert and protect PDF documents — fully local, no cloud."
+      },
+      {
+        "lang": "fr",
+        "description": "Un éditeur PDF open source développé en Python avec PyQt6 et PyMuPDF, permettant de visualiser, éditer, annoter, convertir et protéger vos documents PDF — entièrement en local, sans cloud."
+      },
+      {
+        "lang": "es",
+        "description": "Un editor de PDF de código abierto desarrollado en Python con PyQt6 y PyMuPDF, que permite visualizar, editar, anotar, convertir y proteger documentos PDF — completamente local, sin nube."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "Guitarix-Pipewire-Configuration",
+    "project": "guitarixPipewire",
+    "imageCover": "guitarix.jpg",
+    "title": "Guitarix + PipeWire",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/Guitarix-Pipewire-Configuration",
+    "demo": "",
+    "license": "GPL-3.0",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "Configuration for Guitarix with PipeWire in JACK emulation mode for Linux guitarists, enabling low-latency guitar processing without JACK."
+      },
+      {
+        "lang": "fr",
+        "description": "Configuration de Guitarix avec PipeWire en mode émulation JACK pour les guitaristes sous Linux, permettant un traitement guitare en faible latence sans JACK."
+      },
+      {
+        "lang": "es",
+        "description": "Configuración de Guitarix con PipeWire en modo emulación JACK para guitarristas en Linux, permitiendo el procesamiento de guitarra con baja latencia sin JACK."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "matrix_cpp",
+    "project": "matrixCpp",
+    "imageCover": "matrix-cpp.png",
+    "title": "Matrix C++",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/matrix_cpp",
+    "demo": "",
+    "license": "GPL-3.0",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "C++ reimplementation of the Matrix project using Qt6 for better performance — real-time webcam capture to ASCII art rendering and virtual camera output."
+      },
+      {
+        "lang": "fr",
+        "description": "Réimplémentation en C++ du projet Matrix avec Qt6 pour de meilleures performances — capture webcam en temps réel vers un rendu ASCII art et sortie webcam virtuelle."
+      },
+      {
+        "lang": "es",
+        "description": "Reimplementación en C++ del proyecto Matrix con Qt6 para mejor rendimiento — captura de webcam en tiempo real a renderizado ASCII art y salida de webcam virtual."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "chatgpt-electron-app",
+    "project": "chatgptElectron",
+    "imageCover": "chatgpt-electron.png",
+    "title": "ChatGPT Electron App",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/chatgpt-electron-app",
+    "demo": "",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "An Electron desktop application that integrates ChatGPT directly, providing a native app experience for AI conversations on Windows and Linux."
+      },
+      {
+        "lang": "fr",
+        "description": "Une application de bureau Electron qui intègre ChatGPT directement, offrant une expérience d'application native pour des conversations IA sur Windows et Linux."
+      },
+      {
+        "lang": "es",
+        "description": "Una aplicación de escritorio Electron que integra ChatGPT directamente, ofreciendo una experiencia de aplicación nativa para conversaciones con IA en Windows y Linux."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "ChatGPTPhone",
+    "project": "chatgptPhone",
+    "imageCover": "default_card_cover.jpg",
+    "title": "ChatGPT Phone",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/ChatGPTPhone",
+    "demo": "",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "An Android application that brings ChatGPT to your smartphone, allowing you to have AI-powered conversations on the go."
+      },
+      {
+        "lang": "fr",
+        "description": "Une application Android qui apporte ChatGPT sur votre smartphone, vous permettant d'avoir des conversations IA en déplacement."
+      },
+      {
+        "lang": "es",
+        "description": "Una aplicación Android que lleva ChatGPT a tu smartphone, permitiéndote tener conversaciones con IA en cualquier lugar."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "zenbot",
+    "project": "zenbot",
+    "imageCover": "zen-bot.png",
+    "title": "🎧 ZenBot est un bot Discord musical qui joue des musiques relaxantes",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/zenbot",
+    "demo": "https://discord.gg/USRHdNTyFg",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "🎧 ZenBot is a Discord music bot that plays relaxing music to create a chill and peaceful atmosphere."
+      },
+      {
+        "lang": "fr",
+        "description": "🎧 ZenBot est un bot Discord musical qui joue des musiques relaxantes pour créer une ambiance zen et apaisante."
+      },
+      {
+        "lang": "es",
+        "description": "🎧 ZenBot es un bot de música para Discord que reproduce música relajante para crear un ambiente tranquilo y zen."
+      }
+    ]
+  },
+  {
+    "githubRepoName": "ghibli-style-transfer",
+    "project": "ghibli-style-transfer",
+    "imageCover": "frame_traité.png",
+    "title": "Stylisation des photos/vidéos dans un style Ghibli",
+    "author": "Paul",
+    "github": "https://github.com/Bit-Scripts/ghibli-style-transfer",
+    "demo": "https://bit-scripts.github.io/",
+    "license": "MIT",
+    "translations": [
+      {
+        "lang": "en",
+        "description": "Transform your photos or videos with a dreamy Ghibli look using AnimeGANv2 converted to ONNX. Compatible with AMD GPUs and ROCm!"
+      },
+      {
+        "lang": "fr",
+        "description": "Transforme tes vidéos ou images avec un style inspiré des films Ghibli grâce à AnimeGANv2 converti en ONNX. Compatible GPU AMD avec ROCm !"
+      },
+      {
+        "lang": "es",
+        "description": "Transforma tus imágenes o vídeos con un estilo Ghibli animado usando AnimeGANv2 convertido a ONNX. ¡Compatible con GPUs AMD y ROCm!"
+      }
+    ]
+  },
+  {
     githubRepoName: "Bit-Scripts.github.io",
-    project: "Bit-Scripts",
+    project: "portfolio",
     imageCover: "bitscriptsweb.jpeg",
     title: "Bit-Scripts Portfolio",
     author: "Eddy",
@@ -208,7 +599,7 @@ export const cardsData = [
     title: "MPRIS Discord Presence",
     author: "Paul",
     github: "https://github.com/Bit-Scripts/MPRIS-Discord-Presence",
-    demo: "",
+    demo: "https://bit-scripts.github.io/index.html",
     translations: [
       {
         lang: "en",
@@ -286,7 +677,7 @@ export const cardsData = [
     title: "APPIPTV Freebox et HDHomeRun",
     author: "Paul",
     github: "https://github.com/Bit-Scripts/APPIPTV_Freebox_et_HDHomeRun",
-    demo: "",
+    demo: "https://bit-scripts.github.io/index.html",
     translations: [
       {
         lang: "en",
